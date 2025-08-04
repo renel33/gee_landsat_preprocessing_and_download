@@ -13,6 +13,7 @@ A special type of MODULE may be placed at the end of a PIPELINE to combine
 the results of the different SEQUENCES into one output file.
 """
 
+from email.mime import image
 import os
 import json
 import subprocess
@@ -23,7 +24,7 @@ from logging.handlers import RotatingFileHandler
 
 logger = logging.getLogger("pyveg_logger")
 formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
-logger.setLevel(logging.DEBUG)
+logger.setLevel(logging.ERROR)
 
 c_handler = logging.StreamHandler()
 c_handler.setFormatter(formatter)
@@ -38,6 +39,7 @@ logger.addHandler(c_handler)
 
 
 from pyveg.src.file_utils import save_json
+from pyveg.src.raster_utils import create_training_raster
 
 from shutil import copyfile
 
@@ -509,27 +511,16 @@ class BaseModule(object):
         return path
 
     def copy_to_output_location(self, tmpdir, output_location, file_endings=[]):
-        """
-        Copy contents of a temporary directory to a specified output location.
-
-        Parameters
-        ==========
-        tmpdir: str, location of temporary directory
-        output_location: str, either path to a local directory (if self.output_location_type is "local")
-                              or to Azure <container>/<blob_path> if self.output_location_type=="azure")
-        file_endings: list of str, optional.  If given, only files with those endings will be copied.
-        """
-        if self.output_location_type == "local":
-            os.makedirs(output_location, exist_ok=True)
+        
             for root, dirs, files in os.walk(tmpdir):
                 for filename in files:
                     if file_endings:
                         for ending in file_endings:
                             if filename.endswith(ending):
-                                _, band, ext = filename.split(".")
-                                new_filename = f"download.{band}.{ext}"
+                            
                                 copyfile(os.path.join(root,filename),
-                                         os.path.join(output_location, new_filename))
+                                         output_location)
+                           
                     else:
                         subprocess.run(
                             [
@@ -539,12 +530,8 @@ class BaseModule(object):
                                 os.path.join(output_location, filename),
                             ]
                         )
-        elif self.output_location_type == "azure":
-            # first part of self.output_location should be the container name
-            container_name = self.output_location.split("/")[0]
-            azure_utils.write_files_to_blob(
-                tmpdir, container_name, output_location, file_endings
-            )
+            
+        
 
     def list_directory(self, directory_path, location_type):
         """
@@ -606,11 +593,12 @@ class BaseModule(object):
         else:
             raise RuntimeError("Unknown location_type - must be 'local' or 'azure'")
 
-    def check_for_existing_files(self, location, num_files_expected, expected_file_endings=["HH.tif", "HV.tif"]):
+    def check_for_existing_files(self, location, num_files_expected=10):
         """
         See if there are already num_files in the specified location.
         If "replace_existing_files" is set to True, always return False
         """
+        
         if self.output_location_type == "local":
             os.makedirs(location, exist_ok=True)
         # if we haven't specified number of expected files per point it will be -1
@@ -619,9 +607,20 @@ class BaseModule(object):
         if self.replace_existing_files:
             return False
         existing_files = self.list_directory(location, self.output_location_type)
-        for ending in expected_file_endings:
-            if f"download.{ending}" not in existing_files:
-                return False
+        
+        tile, date = location.split("/")[-2], location.split("/")[-1].replace('-', '_')
+        
+        image_path = os.path.join(location, f"{tile}_{date}_image.tif")
+        
+        if os.path.exists(image_path):
+            #print(f"Already found {image_path} - skipping")
+            logger.info(
+                "{}: Already found {} - skipping".format(
+                    self.name, image_path
+                )
+            )
+            return True
+        
         if len(existing_files) >= num_files_expected:
             logger.info(
                 "{}: Already found {} files in {} - skipping".format(

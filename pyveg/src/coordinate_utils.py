@@ -31,6 +31,28 @@ def get_region_string(coords, region_size):
     poly_string = [[left, top], [right, top], [right, bottom], [left, bottom]]
     return region_string, poly_string
 
+def get_region_string2(coords, region_size):
+    """
+    Given a set of (long,lat) coordinates, and the size
+    of a square region in long,lat space, return
+    a string in the format expected by GEE.
+
+    Parameters
+    ==========
+    coords: list of floats, [longitude,latitude]
+    region_size: float,  size of each side of the region, in degrees
+
+    Returns
+    =======
+    region_string: str, string representation of list of four coordinates,
+                   representing four corners of the region.
+    """
+    left = coords[0] - region_size / 2
+    right = coords[0] + region_size / 2
+    top = coords[1] + region_size / 2
+    bottom = coords[1] - region_size / 2
+    region_string = str([[left, top], [right, top], [right, bottom], [left, bottom]])
+    return region_string
 
 def coords_list_to_coords_string(coords):
     """

@@ -15,14 +15,14 @@ data_collections = {
         "time_per_point": "1m",
     },
     "Landsat8": {
-        "collection_name": "LANDSAT/LC08/C02/T1_SR",
+        "collection_name": "LANDSAT/LC08/C02/T1_L2",
         "data_type": "vegetation",
         "RGB_bands": ["B4", "B3", "B2"],
         "NIR_band": "B5",
         "cloudy_pix_flag": "CLOUD_COVER",
         "min_date": "2013-01-01",
         "max_date": time.strftime("%Y-%m-%d"),
-        "time_per_point": "1m",
+        "time_per_point": "16d",
     },
     "Landsat7": {
         "collection_name": "LANDSAT/LE07/C02/T1",

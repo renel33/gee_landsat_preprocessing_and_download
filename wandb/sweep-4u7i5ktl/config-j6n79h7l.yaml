@@ -1,0 +1,24 @@
+wandb_version: 1
+
+augment:
+  value: false
+embed_loc:
+  value: true
+in_channels:
+  value: 24
+learning_rate:
+  value: 0.0001
+momentum:
+  value: 0.9
+normalize:
+  value: true
+stats_weight:
+  value: 0.1
+upsample_mode:
+  value: nearest-exact
+weight_15m:
+  value: 0.1
+weight_3m:
+  value: 1
+weight_decay:
+  value: 1.0e-06

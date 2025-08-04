@@ -1,0 +1,135 @@
+[
+  {
+    "domain": ".google.com",
+    "name": "NID",
+    "value": "523=Y8Z4PncaGEdLfemsJUHJv-FYDBz7xURMMsyF2myBZYjSGi1yFVaLR-IN14fgvKev_QWWFkalXDmDKt9HILkxIGeCOa2ehwgxjkPhe1VMDnxS2h7HlkPgSZVAlT6HJ-znZKEAa3h0VxyOe0W4Fn8aLAU_HzS0sRd-Ql3J6VC0byApMjRn5En-SQ-A_H8nGqPX8MWeOuSeYeCV8LsPGkYZpFQQkglHiD__yhXK4op6wNrKmNYJXllYSmTZv-7wTu_tCk5P7FlURJql7-5l59YFrQUVPVQDfJ599tpjiH_jEiS_d5oPnmvJdxDOhi0cqPdluuzqNUOyn_0532ouW_nuDpAXhVKCCM3hkGTQM9k4Wsl222R4SXdRi0qbRKvaGQOZQVrOm9LfJbFToKbwpBd3SN6ry3kqTmIZ",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "SID",
+    "value": "g.a000vQibBorLm-Z40WYqmGRO2mO5KkQc_EllbIpNwQg8sWb1RsTnf-FWNfcDvmr4GGhTqdf1BAACgYKAdoSARQSFQHGX2Mi4EHPftuvvir-wby6FO-82xoVAUF8yKoXno2PMvXCvgUiPOHLUTvw0076",
+    "path": "/",
+    "secure": false
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-1PSID",
+    "value": "g.a000vQibBorLm-Z40WYqmGRO2mO5KkQc_EllbIpNwQg8sWb1RsTnrfx8ywA2zt809vAt30M4wgACgYKAbgSARQSFQHGX2Mi7La-GSeMvfXkqglObxHGbRoVAUF8yKre0CxZIjREBH8up1tr9PAv0076",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-3PSID",
+    "value": "g.a000vQibBorLm-Z40WYqmGRO2mO5KkQc_EllbIpNwQg8sWb1RsTnw73V18jzJGuzUswo9IluDwACgYKAXMSARQSFQHGX2MiV1SqkYDO-0gx5ofvMrLYtBoVAUF8yKpmmAwFuRVQNZH7Bn0Ob_pN0076",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "HSID",
+    "value": "AAAqbb3V3FhcIqYxd",
+    "path": "/",
+    "secure": false
+  },
+  {
+    "domain": ".google.com",
+    "name": "SSID",
+    "value": "ACoBXXxSsonysicm3",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "APISID",
+    "value": "pWFhiz56b04YrVXL/AYsamUkDbEWpBfHBZ",
+    "path": "/",
+    "secure": false
+  },
+  {
+    "domain": ".google.com",
+    "name": "SAPISID",
+    "value": "D3DPw_u3MCUwUotx/AO_mt-1FVJGnDq9R1",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-1PAPISID",
+    "value": "D3DPw_u3MCUwUotx/AO_mt-1FVJGnDq9R1",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-3PAPISID",
+    "value": "D3DPw_u3MCUwUotx/AO_mt-1FVJGnDq9R1",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "SIDCC",
+    "value": "AKEyXzUlJfv-vGbIecAXUEzVLdf9uaUQY8EMlHTer0ROQ4vDuryoLPtT6zM_koBsPCRyA-LelqVe",
+    "path": "/",
+    "secure": false
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-1PSIDCC",
+    "value": "AKEyXzWVsAiwWQf8fPJg9-3VK4xpJLEYqWXsmkS447TJAeZ3XuAr6Ali6xk8pZZDnNke10c8x4KO",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-3PSIDCC",
+    "value": "AKEyXzUwwCQ5oZ6_3Rq8WAW1e8IHMlmEIO9I6dfMhJuA87oq07xYJfOKQ4B1C93z32RkARwRmLYd",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "SEARCH_SAMESITE",
+    "value": "CgQIyJ0B",
+    "path": "/",
+    "secure": false
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-1PSIDTS",
+    "value": "sidts-CjEB7pHptfxOPhkmT-Rky2Ash_m6RrLJXSrnq_QV9OxFS_xo7WERN6jwE38tZ0TnRvLgEAA",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-3PSIDTS",
+    "value": "sidts-CjEB7pHptfxOPhkmT-Rky2Ash_m6RrLJXSrnq_QV9OxFS_xo7WERN6jwE38tZ0TnRvLgEAA",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "__Secure-ENID",
+    "value": "26.SE=IsmSFYVnaYctV6g30Jh-cUdzESTA2H1fNJ118aIqE1qLOwbX4brbMfDye3OS5ZoKdeTtpTwTOxhBuelQxpyTQqYhazsj92SzC6YZd62yOml5R8BwZZ4hdD216m3txJzVcxY0biAcuVUlrWmLQhDx6uCUznL0REq1FAH5rMeIJKQDnLhP-tfLqZ1g5AMoH1qaM8DtSAnAfFPB19fbS2I3lKHhB1mRtTF_vic5CBCiqUQB79pmkyeUyslltBaCG_WwuCOHixbIx_axSZk2SMyBOdfEvWrYa8HPiuq7hNFRgHPqEna2NuVN_wjyL1LhlGpkDbaC68fpBFZ6L9GqgpZ5OeYMd3faplnIoIKiWQj_A_SbGCDmAjs7rUI1a00R9XQgKp8BdYtZ6CjDSbepMrlcC4qHufSv0sTCAoU9mn9UupSBywxKElaOprkZ06i90HYu_m_UYtCgT0_mk2bPZiu-TC-kXTD8bpeaLvutEURcb67IcOSQPVNdbugn4HncJA",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": ".google.com",
+    "name": "AEC",
+    "value": "AVcja2eOMdGskWtPOLo_UYjIMJL7pJjeFvJck1ckG2ttFLtmdNw5SV_uXr0",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "domain": "code.earthengine.google.com",
+    "name": "SACSID",
+    "value": "~AJKiYcGLru7-03EkvnyUNmEC8LZodKzmZpn2OuFBQJc7pWcUocVVK54_Js5sKQxaBCw9nzNU0chXXKt1RJQK58RljmdgDocpTz2nM7Tjxi5D2N2f1l29weqk9uMo4X9eVuugX_IAuTUkMuzkWCpWahXfuRv_KUlRqPKZeK5hYO7m3j9V_wTw_8WZr42Zcap_pOvhOTK_MLNeVcakvxAc8Pondzc__8yiaSOF5FKoeo_FvihA1G_elIR_fMynxOIL9Jr5xQiE3VGggeVVWja0vm_HTA0jNrLrgPOURvVH4MGxOO08Zn7pKXdf57RBL7ccaQYcP95MfvOn9wuaPMopMZXak8cLY40x-RtnTIn8ej0NDcDG_mpLh071nlMs_BSA5Gpra2Rhf4lW7UL8z4uDtrt1YDxFKBDKDQ",
+    "path": "/",
+    "secure": true
+  }
+]

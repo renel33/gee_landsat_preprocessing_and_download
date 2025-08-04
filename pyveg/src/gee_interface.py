@@ -95,6 +95,31 @@ def add_NDVI(image, red_band, near_infrared_band):
         return image
 
 
+def add_NDWI(image, swir_band, near_infrared_band):
+    try:
+        image_ndwi = image.normalizedDifference([near_infrared_band, swir_band]).rename(
+            "NDWI"
+        )
+        return ee.Image(image).addBands(image_ndwi)
+    except:
+        print("Something went wrong in the NDWI variable construction")
+        return image
+    
+
+def add_SAVI(image, red_band, near_infrared_band):
+    try:
+        
+        image_savi = image.addBands(image.expression(
+                            '(nir - red)/(nir + red + 0.5)*1.5', {
+                            'red': image.select(red_band),
+                            'nir': image.select(near_infrared_band)}).rename('SAVI'))
+        return ee.Image(image).addBands(image_savi)
+    except:
+        print("Something went wrong in the SAVI variable construction")
+        return image
+
+
+
 def ee_prep_data(
     collection_dict, coords, date_range, region_size=0.1, scale=10, mask_cloud=True
 ):
@@ -310,8 +335,8 @@ def ee_download(
 
 
 coefficients = {
-  "itcps": ee.Image.constant([0.0003, 0.0088, 0.0061, 0.0412, 0.0254, 0.0172]).multiply(10000),
-  "slopes": ee.Image.constant([0.8474, 0.8483, 0.9047, 0.8462, 0.8937, 0.9071])
+  "itcps": ee.Image.constant([-0.0095, -0.0016, -0.0022, -0.0021, -0.0030, 0.0029]).multiply(10000),
+    "slopes": ee.Image.constant([0.9785, 0.9542, 0.9825, 1.0073, 1.0171, 0.9949])
 }
 
 def etm2oli(img):
@@ -320,20 +345,24 @@ def etm2oli(img):
   img = img.multiply(coefficients.get("slopes"))
   img = img.add(coefficients.get("itcps"))
   img = img.toUint16()
-  img = img.addBands(orig.select(['Pan', 'QA_PIXEL', 'cloudMask']))
+  img = img.addBands(orig.select(['Pan', 'QA_PIXEL', 'QA_RADSAT', 'cloudMask']))
   return img
 
 def rename_oli(img):
   return (img.select(
-      ee.List(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'B8', 'QA_PIXEL']),
-      ee.List(['Blue', 'Green', 'Red', 'NIR','SWIR1', 'SWIR2', 'Pan','QA_PIXEL'])))
+      ee.List(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'B8', 'QA_PIXEL', 'QA_RADSAT']),
+      ee.List(['Blue', 'Green', 'Red', 'NIR','SWIR1', 'SWIR2', 'Pan','QA_PIXEL', 'QA_RADSAT'])))
 
+def rename_oli_l2(img):
+  return (img.select(
+      ee.List(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'QA_PIXEL', 'QA_RADSAT']),
+      ee.List(['Blue', 'Green', 'Red', 'NIR','SWIR1', 'SWIR2','QA_PIXEL', 'QA_RADSAT'])))
 
 # Define a function to get and rename bands of interest from ETM+.
 def rename_etm(img):
   return (img.select(
-      ee.List(['SR_B1', 'SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B7','B8', 'QA_PIXEL']),
-      ee.List(['Blue', 'Green', 'Red', 'NIR', 'SWIR1', 'SWIR2','Pan', 'QA_PIXEL'])))
+      ee.List(['SR_B1', 'SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B7','B8', 'QA_PIXEL', 'QA_RADSAT']),
+      ee.List(['Blue', 'Green', 'Red', 'NIR', 'SWIR1', 'SWIR2','Pan', 'QA_PIXEL', 'QA_RADSAT'])))
 
 def applyScaleFactors(image):
   opticalBands = image.select('SR_B.').multiply(0.0000275).add(-0.2)
@@ -341,15 +370,19 @@ def applyScaleFactors(image):
 
 def cfmask(image):
     qa = image.select('QA_PIXEL')
+    qr = image.select('QA_RADSAT')
+    #b, g, r, n, s1, p, s2 = 1 << 0, 1 << 1, 1 << 2, 1 << 3, 1 << 4, 1 << 5, 1 << 6, 1 << 8
+    dilatedCloud = 1 << 1
     cloudsBitMask = 1 << 3
     cloudShadowBitMask = 1 << 4
-    mask = qa.bitwiseAnd(cloudShadowBitMask).eq(0).And(qa.bitwiseAnd(cloudsBitMask).eq(0))
+    
+    mask = qa.bitwiseAnd(cloudShadowBitMask).eq(0).And(qa.bitwiseAnd(cloudsBitMask).eq(0)).And(qr.bitwiseAnd(dilatedCloud).eq(0))
+    mask = mask.And(qr.eq(0))
     image = image.updateMask(mask)
     invalid_mask = image.mask()
     invalid_pixels = invalid_mask
     image = image.addBands(invalid_pixels.select(["Pan"]).rename('cloudMask'))
     return image
-
 
 # Define a function to prepare OLI images.
 def prep_oli(img):
