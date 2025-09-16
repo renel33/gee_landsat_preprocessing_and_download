@@ -437,23 +437,23 @@ def populate_queue_with_inputs(unique_ids, downloaded_files, training_samples, a
             #print(f"^-^ Already downloaded {filename}. Skipping...")
             continue
 
-        #try:
+        try:
             
-        grid_id, geom = training_samples[uid]
+            grid_id, geom = training_samples[uid]
 
-        geom_coords = list(geom.exterior.coords)  # List of (x, y) tuples
-        ee_coords = [[x, y] for x, y in geom_coords] 
-        
-        image, aoi = process_landsat_collection(grid_id, allgrids, ee_coords)
-        #image, aoi = process_esa_collection(grid_id, ee_coords)
-        
-        # Send to producer
-        queue_inputs.put((image, aoi, out_path)) # Directly sends to url_queue inside producer()
-        #print(f"Added {filename} to queue.")
+            geom_coords = list(geom.exterior.coords)  # List of (x, y) tuples
+            ee_coords = [[x, y] for x, y in geom_coords] 
+            
+            #image, aoi = process_landsat_collection(grid_id, allgrids, ee_coords)
+            image, aoi = process_esa_collection(grid_id, ee_coords)
+            
+            # Send to producer
+            queue_inputs.put((image, aoi, out_path)) # Directly sends to url_queue inside producer()
+            #print(f"Added {filename} to queue.")
 
-        #except Exception as e:
-        #    print(f"❌ Failed to process UID {uid}: {e}")
-        #    pass
+        except Exception as e:
+            print(f"❌ Failed to process UID {uid}: {e}")
+            pass
         
     
     # Signal done
@@ -491,13 +491,13 @@ def get_urls_and_download_streaming(
 
 if __name__ == "__main__":
     # training sample polygons (only geometry and ID)
-    training_samples = "/home/rene1337/RSCPH/PTTREEnet/shapes/training_samples_squares.geojson"
+    training_samples = "/nfs/Landsat/training_data/training_years/training_samples_filtered_no_overlap_800k.gpkg"
     
     # Degree grid with phenology
     grid = "/home/rene1337/RSCPH/PTTREEnet/shapes/full_grid_with_dates.geojson"
 
     qnap_dir = "/mnt/sdd"
-    download_folder = f"{qnap_dir}/test3"
+    download_folder = "/nfs/Users/Rene/esa_patches"
 
     os.makedirs(download_folder, exist_ok=True)
     # config
