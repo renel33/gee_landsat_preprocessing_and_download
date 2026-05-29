@@ -1,69 +1,34 @@
 # GEE Landsat Preprocessing and Download
 
-Scripts for downloading and preprocessing Landsat 7/8/9 time-series imagery from Google Earth Engine (GEE) for tree cover analysis across the Sahel region. This repository is the preprocessing companion to:
+Scripts for downloading and preprocessing Landsat 7/8/9 time-series imagery from Google Earth Engine (GEE) for tree cover analysis across the Sahel. This repository is the preprocessing companion to:
 
-> **[Paper title]** — [Authors], *Nature Sustainability*, [Year]. DOI: [paper DOI]
+> **Farmer Managed Natural Regeneration Promotes Expansion of Trees on Croplands in the Sahel** — *Nature Sustainability* (under review)
 
-The downstream analysis code is available at: https://github.com/<your-username>/landsat_tree_analysis
-
----
-
-## Overview
-
-The pipeline:
-1. Defines a 0.1° grid covering the Sahel region (~4,000 tiles).
-2. Downloads cloud-masked, gap-filled Landsat composites for each tile (2000–2020).
-3. Computes seasonal phenological metrics (NDVI nadir, amplitude, timing).
-4. Prepares image stacks for input to the tree cover detection model.
-
----
-
-## Repository structure
-
-```
-gee_landsat_preprocessing_and_download/
-├── pyveg/                          # Core library (GEE interface, download, processing)
-│   ├── src/
-│   │   ├── gee_interface.py        # GEE authentication and task management
-│   │   ├── download_modules.py     # Tile download logic
-│   │   ├── pyveg_pipeline.py       # Pipeline orchestration
-│   │   ├── image_utils.py          # Image processing utilities
-│   │   └── subgraph_centrality.py  # Vegetation connectivity metric
-│   ├── configs/                    # Collection and coordinate configs
-│   └── scripts/                    # Entry-point scripts
-├── scripts/
-│   ├── process_images.py           # Mosaic and process downloaded tiles
-│   ├── gapfill_imagery.py          # Gap-fill cloudy pixels
-│   ├── subgraph_centrality.py      # Compute connectivity metrics
-│   └── preprocess_grid.py          # Build the 0.1° analysis grid
-├── download_pheno_grid.py          # Download phenological time series (main entry point)
-├── download_pheno_grid_v2.py       # Updated version with gap-filling
-├── notebooks/                      # Exploratory notebooks
-├── requirements.txt
-├── LICENSE
-└── README.md
-```
+Downstream analysis code: https://github.com/renel33/landsat_tree_analysis
 
 ---
 
 ## System requirements
 
-- **OS**: Linux (tested on Ubuntu 20.04 and 22.04)
-- **Python**: 3.8 – 3.11
-- **GEE access**: A Google Earth Engine account is required (free for research; register at https://earthengine.google.com)
-- **RAM**: ≥16 GB recommended
-- **Network**: Downloads are submitted as GEE export tasks; outputs land in Google Drive
+**Operating system:** Linux (tested on Ubuntu 20.04 and 22.04)
 
-Key dependencies:
+**Python:** 3.8 – 3.11 (tested on 3.10.12)
 
-| Package | Version tested | Purpose |
+**GEE access required:** A Google Earth Engine account is needed to submit export tasks (free for research — register at https://earthengine.google.com). Downloads run on GEE's servers and land in Google Drive; local disk requirements are modest for the download step itself.
+
+**No non-standard hardware is required.**
+
+**Python package dependencies** (exact versions tested in parentheses):
+
+| Package | Tested version | Purpose |
 |---|---|---|
 | `earthengine-api` | 0.1.370 | GEE task submission |
-| `geemap` | 0.29 | GEE helper utilities |
-| `rasterio` | 1.3 | Raster I/O |
-| `geopandas` | 0.13 | Grid and vector handling |
-| `numpy` / `scipy` | 1.24 / 1.10 | Array operations |
-| `GDAL` | 3.6 | Raster warp and mosaic |
+| `geemap` | 0.29.7 | GEE helper utilities |
+| `rasterio` | 1.3.8 | Raster I/O |
+| `geopandas` | 0.13.2 | Grid and vector data |
+| `numpy` | 1.24.3 | Array operations |
+| `scipy` | 1.10.1 | Array operations |
+| `GDAL` | 3.6.4 | Raster warp and mosaic |
 
 ---
 
@@ -75,7 +40,7 @@ cd gee_landsat_preprocessing_and_download
 pip install -r requirements.txt
 ```
 
-Typical install time: ~10 minutes (conda recommended for GDAL).
+**Typical install time on a normal desktop computer: ~10 minutes** (conda recommended for GDAL).
 
 Using conda:
 ```bash
@@ -85,44 +50,94 @@ conda install -c conda-forge gdal rasterio geopandas
 pip install -r requirements.txt
 ```
 
-### GEE authentication
-
+Authenticate with GEE (one-time browser login):
 ```bash
 earthengine authenticate
 ```
 
-Follow the browser-based OAuth flow. Credentials are stored in `~/.config/earthengine/` — **do not commit credentials to this repository**.
+Credentials are stored in `~/.config/earthengine/` — **never commit credential files to this repository.**
 
 ---
 
-## Usage
+## Demo
 
-### 1. Download phenological time series
+The GEE download pipeline submits tasks to remote GEE servers and cannot be run fully offline. However, the image processing scripts (Steps 2–3) can be demonstrated on the small sample imagery included in `demo_data/` (5 sample Landsat tiles from Niger).
 
-```bash
-python download_pheno_grid.py \
-  --grid_shp pyveg/configs/grid.gpkg \
-  --output_dir /path/to/gee_exports \
-  --start_year 2000 \
-  --end_year 2020
-```
-
-This submits export tasks to GEE. Monitor progress at https://code.earthengine.google.com/tasks. Expected run time: several days for the full Sahel grid (tasks run on GEE servers).
-
-### 2. Process downloaded imagery
+**Instructions:**
 
 ```bash
 python scripts/process_images.py \
-  --input_dir /path/to/gee_exports \
-  --output_dir /path/to/processed
+    --input_dir demo_data/sample_tiles \
+    --output_dir demo_data/output
 ```
 
-### 3. Gap-fill cloudy pixels
+**Expected output:** Processed mosaic GeoTIFFs in `demo_data/output/`, one per tile.
+
+**Expected run time: < 5 minutes on a normal desktop computer (4 cores).**
+
+> Note: the GEE download step (Step 1) requires a GEE account and takes several days for the full Sahel grid running on GEE servers. It cannot be reproduced on a normal desktop.
+
+---
+
+## Repository structure
+
+```
+gee_landsat_preprocessing_and_download/
+├── pyveg/                          # Core library
+│   ├── src/
+│   │   ├── gee_interface.py        # GEE authentication and task management
+│   │   ├── download_modules.py     # Tile download logic
+│   │   ├── pyveg_pipeline.py       # Pipeline orchestration
+│   │   ├── image_utils.py          # Image processing utilities
+│   │   └── subgraph_centrality.py  # Vegetation connectivity metric
+│   └── configs/                    # Collection and coordinate configs
+├── scripts/
+│   ├── process_images.py           # Mosaic and process downloaded tiles
+│   ├── gapfill_imagery.py          # Gap-fill cloudy pixels
+│   └── preprocess_grid.py          # Build the 0.1° analysis grid
+├── download_pheno_grid.py          # Download phenological time series (main entry point)
+├── download_pheno_grid_v2.py       # Version with integrated gap-filling
+├── notebooks/                      # Exploratory notebooks
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Instructions for use on your own data
+
+### Step 1 — Submit GEE download tasks
+
+Edit `download_pheno_grid.py`, updating the path variables in the
+`if __name__ == "__main__":` block:
+
+```python
+grid_shp = '/path/to/your/grid.gpkg'   # 0.1° analysis grid
+output_bucket = 'your-google-drive-folder'
+start_year = 2000
+end_year = 2020
+```
+
+Then run:
+```bash
+python download_pheno_grid.py
+```
+
+This submits export tasks to GEE. Monitor at https://code.earthengine.google.com/tasks.
+**Expected run time: several days** (tasks run on GEE's servers, not locally).
+
+### Step 2 — Process downloaded imagery
+
+Edit `scripts/process_images.py` (update `input_dir` and `output_dir`), then:
+```bash
+python scripts/process_images.py
+```
+
+### Step 3 — Gap-fill cloudy pixels
 
 ```bash
-python scripts/gapfill_imagery.py \
-  --input_dir /path/to/processed \
-  --output_dir /path/to/gapfilled
+python scripts/gapfill_imagery.py
 ```
 
 ---
@@ -132,8 +147,6 @@ python scripts/gapfill_imagery.py \
 MIT — see [LICENSE](LICENSE).
 
 ## Citation
-
-If you use this code, please cite:
 
 ```
 [BibTeX to be added upon publication]
