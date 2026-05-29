@@ -511,16 +511,31 @@ class BaseModule(object):
         return path
 
     def copy_to_output_location(self, tmpdir, output_location, file_endings=[]):
-        
+        """
+        Copy contents of a temporary directory to a specified output location.
+
+        Parameters
+        ==========
+        tmpdir: str, location of temporary directory
+        output_location: str, either path to a local directory (if self.output_location_type is "local")
+                              or to Azure <container>/<blob_path> if self.output_location_type=="azure")
+        file_endings: list of str, optional.  If given, only files with those endings will be copied.
+        """
+        if self.output_location_type == "local":
+            os.makedirs(output_location, exist_ok=True)
+
+            tile, date = output_location.split("/")[-2], output_location.split("/")[-1]
+
             for root, dirs, files in os.walk(tmpdir):
                 for filename in files:
                     if file_endings:
                         for ending in file_endings:
                             if filename.endswith(ending):
-                            
+                                _, band, ext = filename.split(".")
+                                new_filename = f"{tile}_{date.replace('-', '_')}_{band}.{ext}"
                                 copyfile(os.path.join(root,filename),
-                                         output_location)
-                           
+                                         os.path.join(output_location, new_filename))
+
                     else:
                         subprocess.run(
                             [
@@ -530,8 +545,17 @@ class BaseModule(object):
                                 os.path.join(output_location, filename),
                             ]
                         )
-            
-        
+            try:
+                create_training_raster(output_location)
+            except Exception as e:
+                print(f"Failed to create image: {e}")
+
+        elif self.output_location_type == "azure":
+            # first part of self.output_location should be the container name
+            container_name = self.output_location.split("/")[0]
+            azure_utils.write_files_to_blob(
+                tmpdir, container_name, output_location, file_endings
+            )
 
     def list_directory(self, directory_path, location_type):
         """

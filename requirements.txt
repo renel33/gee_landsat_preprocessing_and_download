@@ -1,0 +1,37 @@
+# Google Earth Engine
+earthengine-api>=0.1.370
+geemap>=0.29
+geetools>=1.0
+
+# Core scientific stack
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.12
+statsmodels>=0.14
+
+# Geospatial
+geopandas>=0.13
+rasterio>=1.3
+shapely>=2.0
+GDAL>=3.6
+
+# Image processing
+Pillow>=10.0
+scikit-image>=0.21
+opencv-python>=4.8
+imageio>=2.31
+
+# Graph / network
+python-igraph>=0.11
+
+# Utilities
+tqdm>=4.65
+requests>=2.31
+python-dateutil>=2.8
+dateparser>=1.1
+folium>=0.14
+
+# Jupyter
+ipython>=8.0

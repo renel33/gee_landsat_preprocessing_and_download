@@ -1,0 +1,36 @@
+# Credentials and sensitive data
+credentials*.json
+creds*.json
+token*.json
+*.token
+service_account*.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large data / raster files
+*.tif
+*.tif.aux.xml
+*.gpkg
+*.pkl
+
+# Logs
+*.log
+
+# OS / editor artefacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
